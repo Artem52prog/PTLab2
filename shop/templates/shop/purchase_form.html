@@ -1,0 +1,12 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Покупка товара{% endblock %}
+
+{% block content %}
+<h2>Оформление покупки</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn" type="submit">Оформить покупку</button>
+</form>
+{% endblock %}

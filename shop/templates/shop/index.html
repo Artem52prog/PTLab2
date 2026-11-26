@@ -1,0 +1,23 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Каталог товаров{% endblock %}
+
+{% block content %}
+<h2>Каталог товаров</h2>
+<table>
+    <tr>
+        <th>Название</th>
+        <th>Цена, руб.</th>
+        <th></th>
+    </tr>
+    {% for product in products %}
+        <tr>
+            <td>{{ product.name }}</td>
+            <td>{{ product.price }}</td>
+            <td><a class="btn" href="{% url 'shop:buy' product.id %}">Купить</a></td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="3">Товары пока не добавлены.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

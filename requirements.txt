@@ -1,0 +1,4 @@
+Django==4.2.30
+PyYAML==6.0.4
+psycopg2-binary==2.9.13
+coverage==7.16.2

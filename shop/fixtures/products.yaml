@@ -1,0 +1,35 @@
+- model: shop.product
+  pk: 1
+  fields:
+    name: Холодильник Indesit
+    price: 45000
+- model: shop.product
+  pk: 2
+  fields:
+    name: Стиральная машина Bosch
+    price: 32000
+- model: shop.product
+  pk: 3
+  fields:
+    name: Посудомоечная машина Midea
+    price: 28000
+- model: shop.product
+  pk: 4
+  fields:
+    name: Пылесос Samsung
+    price: 12500
+- model: shop.product
+  pk: 5
+  fields:
+    name: Микроволновая печь LG
+    price: 8900
+- model: shop.product
+  pk: 6
+  fields:
+    name: Утюг Philips
+    price: 3400
+- model: shop.product
+  pk: 7
+  fields:
+    name: Электрочайник Bork
+    price: 1900
