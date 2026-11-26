@@ -1,0 +1,37 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Покупатель {{ customer.name }}{% endblock %}
+
+{% block content %}
+<h2>{{ customer.name }}</h2>
+<p>
+    Общая сумма покупок:
+    <strong>{{ total_spent }} руб.</strong>,
+    накопительная скидка:
+    <span class="discount">{{ discount }} %</span>
+</p>
+
+<h3>История покупок</h3>
+<table>
+    <tr>
+        <th>Дата</th>
+        <th>Товар</th>
+        <th>Количество</th>
+        <th>Цена без скидки</th>
+        <th>Скидка</th>
+        <th>Итого</th>
+    </tr>
+    {% for purchase in purchases %}
+        <tr>
+            <td>{{ purchase.date|date:"d.m.Y H:i" }}</td>
+            <td>{{ purchase.product.name }}</td>
+            <td>{{ purchase.quantity }}</td>
+            <td>{{ purchase.full_price }}</td>
+            <td class="discount">{{ purchase.discount_percent }} %</td>
+            <td>{{ purchase.final_price }}</td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="6">Покупок пока нет.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

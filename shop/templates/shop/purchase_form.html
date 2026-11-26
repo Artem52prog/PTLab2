@@ -4,9 +4,17 @@
 
 {% block content %}
 <h2>Оформление покупки</h2>
+<p>
+    Товар: <strong>{{ product.name }}</strong>,
+    цена: <strong>{{ product.price }} руб.</strong>
+</p>
 <form method="post">
     {% csrf_token %}
     {{ form.as_p }}
     <button class="btn" type="submit">Оформить покупку</button>
 </form>
+<p>
+    Накопительная скидка рассчитывается автоматически по общей сумме
+    ваших предыдущих покупок.
+</p>
 {% endblock %}
