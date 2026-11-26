@@ -1,0 +1,66 @@
+@startuml class_diagram
+' UML-диаграмма классов проекта (лабораторная работа № 2, вариант 7).
+' Отрисовать можно на https://www.plantuml.com/plantuml/ru/
+
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+package "shop (модель)" {
+
+    class Product {
+        + id: int
+        + name: str
+        + price: int
+        + __str__(): str
+    }
+
+    class Customer {
+        + id: int
+        + name: str
+        + created_at: datetime
+        + total_spent(): int
+        + current_discount(): int
+    }
+
+    class Purchase {
+        + id: int
+        + customer: Customer
+        + product: Product
+        + quantity: int
+        + address: str
+        + discount_percent: int
+        + date: datetime
+        + full_price: int
+        + final_price: int
+    }
+
+    class discounts <<module>> {
+        + DISCOUNT_TIERS: tuple
+        + discount_percent(total_spent: int): int
+        + apply_discount(price: int, percent: int): int
+    }
+
+    class forms <<module>> {
+        + PurchaseForm
+    }
+
+    class views <<module>> {
+        + index(request)
+        + customer_list(request)
+        + customer_detail(request, customer_id)
+        + PurchaseCreate
+    }
+}
+
+Customer "1" --> "*" Purchase : совершает
+Product "1" --> "*" Purchase : входит в
+Customer ..> discounts : использует
+Purchase ..> discounts : использует
+forms ..> Purchase
+
+views --> Customer
+views --> Product
+views --> Purchase
+views ..> forms
+
+@enduml

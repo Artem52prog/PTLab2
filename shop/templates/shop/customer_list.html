@@ -1,0 +1,30 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Покупатели{% endblock %}
+
+{% block content %}
+<h2>Учёт покупателей</h2>
+<table>
+    <tr>
+        <th>Покупатель</th>
+        <th>Сумма покупок, руб.</th>
+        <th>Накопительная скидка</th>
+        <th></th>
+    </tr>
+    {% for row in rows %}
+        <tr>
+            <td>{{ row.customer.name }}</td>
+            <td>{{ row.total_spent }}</td>
+            <td class="discount">{{ row.discount }} %</td>
+            <td>
+                <a class="btn"
+                   href="{% url 'shop:customer_detail' row.customer.id %}">
+                    Подробнее
+                </a>
+            </td>
+        </tr>
+    {% empty %}
+        <tr><td colspan="4">Покупателей пока нет.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "shop/base.html" %}
+
+{% block title %}Покупка оформлена{% endblock %}
+
+{% block content %}
+<div class="success">
+    <h2>Спасибо за покупку, {{ customer.name }}!</h2>
+    <p>
+        Товар: <strong>{{ purchase.product.name }}</strong>,
+        количество: <strong>{{ purchase.quantity }}</strong>
+    </p>
+    <p>Стоимость без скидки: <strong>{{ full_price }} руб.</strong></p>
+    <p>
+        Применённая накопительная скидка:
+        <span class="discount">{{ discount }} %</span>
+    </p>
+    <p>Итоговая стоимость: <strong>{{ final_price }} руб.</strong></p>
+    <p>Общая сумма ваших покупок: <strong>{{ total_spent }} руб.</strong></p>
+    <p>
+        Ваша текущая накопительная скидка на следующие покупки:
+        <span class="discount">{{ next_discount }} %</span>
+    </p>
+    <p>
+        <a class="btn" href="{% url 'shop:customer_detail' customer.id %}">
+            Мои покупки
+        </a>
+        <a class="btn" href="{% url 'shop:index' %}">В каталог</a>
+    </p>
+</div>
+{% endblock %}
